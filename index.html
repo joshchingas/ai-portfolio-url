@@ -4,18 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Josh Chingas — AI Projects & Agentic Workflows</title>
+  <meta name="description" content="AI projects and agentic workflows built by Josh Chingas with Claude Code." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    :root {
+      --bg: #0f0f0f;
+      --surface: #161616;
+      --surface-2: #1b1b1b;
+      --border: #252525;
+      --border-strong: #2e2e2e;
+      --text: #e4e4e4;
+      --heading: #ffffff;
+      --body: #b0b0b0;
+      --muted: #8b8b8b;
+      --accent: #6ea8fe;
+      --accent-bg: #121a26;
+      --accent-border: #2b476e;
+    }
+
     body {
-      background: #0f0f0f;
-      color: #e4e4e4;
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
     /* ── Header ── */
     header {
@@ -29,14 +46,23 @@
       font-size: clamp(2rem, 5vw, 3rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      color: #ffffff;
+      color: var(--heading);
+      line-height: 1.15;
     }
 
-    header p {
+    .tagline {
       margin-top: 10px;
       font-size: 1.05rem;
-      color: #888;
+      color: var(--muted);
       letter-spacing: 0.01em;
+    }
+
+    .meta {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     /* ── Grid ── */
@@ -51,20 +77,17 @@
 
     /* ── Card ── */
     .card {
-      background: #161616;
-      border: 1px solid #252525;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 28px 28px 24px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s ease;
     }
 
-    .card:hover {
-      border-color: #444;
-      transform: translateY(-2px);
-    }
+    .card:hover { border-color: #3a3a3a; }
 
     .card-header {
       display: flex;
@@ -76,30 +99,31 @@
     .card-title {
       font-size: 1.1rem;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--heading);
       letter-spacing: -0.01em;
+      line-height: 1.35;
     }
 
     .card-date {
       font-size: 0.75rem;
-      color: #555;
+      color: var(--muted);
       white-space: nowrap;
       padding-top: 3px;
       font-variant-numeric: tabular-nums;
     }
 
     .card-description {
-      font-size: 0.88rem;
-      color: #aaa;
+      font-size: 0.9rem;
+      color: var(--body);
       line-height: 1.65;
     }
 
     .card-outcomes {
-      font-size: 0.85rem;
-      color: #c8c8c8;
+      font-size: 0.87rem;
+      color: #cfcfcf;
       line-height: 1.6;
       padding-left: 14px;
-      border-left: 2px solid #2a2a2a;
+      border-left: 2px solid #2f2f2f;
     }
 
     /* ── Tag chips ── */
@@ -108,6 +132,7 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 4px;
+      list-style: none;
     }
 
     .tag {
@@ -117,37 +142,252 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: #1e1e1e;
-      border: 1px solid #2e2e2e;
-      color: #888;
+      border: 1px solid var(--border-strong);
+      color: #999;
     }
+
+    /* ── Featured card (AL) ── */
+    .featured {
+      grid-column: 1 / -1;
+      border-color: var(--accent-border);
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .featured:hover { border-color: #3a5f93; }
+
+    .featured-top {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .al-figure {
+      position: relative;
+      background: #f5f6f6;
+      border-radius: 10px;
+      min-height: 300px;
+      overflow: hidden;
+    }
+
+    /* Fills the panel's full height, whatever height the text column gives it */
+    .al-figure img {
+      position: absolute;
+      top: 20px;
+      left: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 20px);
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .featured-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .featured .card-title { font-size: 1.45rem; letter-spacing: -0.02em; }
+    .featured .card-outcomes { border-left-color: var(--accent); }
+
+    /* ── How AL works ── */
+    .how {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .how-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1.3fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .stage {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage.core {
+      background: var(--accent-bg);
+      border-color: var(--accent-border);
+    }
+
+    .stage-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stage.core .stage-label { color: var(--accent); }
+
+    .stage-label img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .node {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      list-style: none;
+    }
+
+    .node-list { display: flex; flex-direction: column; gap: 12px; list-style: none; }
+
+    .node-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #232323;
+      border: 1px solid #333;
+      display: grid;
+      place-items: center;
+      color: #cfcfcf;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage.core .node-icon {
+      background: #17253a;
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .node-icon svg { width: 15px; height: 15px; }
+
+    .node-text strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .node-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .flow-arrow {
+      color: #5a5a5a;
+      display: grid;
+      place-items: center;
+    }
+
+    .flow-arrow svg { width: 22px; height: 22px; }
+
+    .loop {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px dashed #3a3a3a;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .loop svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent); margin-top: 2px; }
+
+    .loop p { font-size: 0.82rem; color: var(--body); line-height: 1.55; }
+    .loop strong { color: var(--text); font-weight: 600; }
 
     /* ── Footer ── */
     footer {
       text-align: center;
       padding: 32px 40px;
       font-size: 0.78rem;
-      color: #444;
+      color: var(--muted);
       border-top: 1px solid #1a1a1a;
     }
 
-    /* ── Print ── */
-    @media print {
-      body { background: #fff; color: #111; }
-      header { border-color: #ddd; }
-      header h1 { color: #000; }
-      header p { color: #555; }
-      .card { background: #fff; border-color: #ddd; break-inside: avoid; }
-      .card-title { color: #000; }
-      .card-description { color: #444; }
-      .card-outcomes { color: #222; border-color: #ccc; }
-      .tag { background: #f0f0f0; border-color: #ddd; color: #555; }
-      footer { color: #aaa; border-color: #eee; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #444; }
+    footer a:hover { color: var(--text); }
+
+    /* ── Tablet ── */
+    @media (max-width: 860px) {
+      .flow { grid-template-columns: 1fr; }
+      .flow-arrow svg { transform: rotate(90deg); }
     }
 
     /* ── Mobile ── */
     @media (max-width: 600px) {
       header, footer { padding-left: 20px; padding-right: 20px; }
-      main { padding: 32px 20px 60px; grid-template-columns: 1fr; }
+      header { padding-top: 48px; padding-bottom: 36px; }
+      main { padding: 32px 16px 60px; grid-template-columns: 1fr; gap: 20px; }
+      .card { padding: 22px 20px 20px; }
+      .featured { padding: 22px 20px; }
+      .featured-top { grid-template-columns: 1fr; gap: 20px; }
+      .al-figure { min-height: 0; height: 240px; }
+      .card-header { flex-direction: column; gap: 2px; }
+      .card-description { font-size: 0.95rem; }
+      .card-outcomes { font-size: 0.92rem; }
+      .featured .card-title { font-size: 1.3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #fff; color: #111; }
+      header { border-color: #ddd; padding-top: 24px; }
+      header h1 { color: #000; }
+      .tagline, .meta { color: #555; }
+      main { padding-top: 24px; }
+      .card { background: #fff; border-color: #ddd; break-inside: avoid; }
+      .card-title { color: #000; }
+      .card-date { color: #666; }
+      .card-description { color: #444; }
+      .card-outcomes { color: #222; border-color: #ccc; }
+      .tag { background: #f0f0f0; border-color: #ddd; color: #555; }
+      .eyebrow, .stage.core .stage-label { color: #1d4ed8; }
+      .how { border-color: #ddd; }
+      .stage, .stage.core { background: #fff; border-color: #ccc; }
+      .node-icon, .stage.core .node-icon { background: #f3f4f6; border-color: #ccc; color: #333; }
+      .node-text strong { color: #111; }
+      .node-text span, .loop p { color: #555; }
+      .loop { border-color: #bbb; }
+      .loop strong { color: #111; }
+      footer { color: #777; border-color: #eee; }
     }
   </style>
 </head>
@@ -155,130 +395,284 @@
 
 <header>
   <h1>Josh Chingas</h1>
-  <p>AI Projects &amp; Agentic Workflows</p>
+  <p class="tagline">AI Projects &amp; Agentic Workflows</p>
+  <p class="meta">11 projects, newest first &middot; February – October 2026</p>
 </header>
 
 <main>
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Claude AI From Josh</span>
-      <span class="card-date">Feb 2026</span>
+  <!-- ── Featured: AL ── -->
+  <article class="card featured" aria-labelledby="al-title">
+    <div class="featured-top">
+      <div class="al-figure">
+        <img src="data:image/webp;base64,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" width="261" height="520"
+             alt="AL, an illustrated character with a pink face, mustache and plaid shirt, standing with hands on hips" />
+      </div>
+      <div class="featured-body">
+        <p class="eyebrow">Featured &middot; Latest project</p>
+        <div class="card-header">
+          <h2 class="card-title" id="al-title">AL: MyShopView AI Consultant</h2>
+          <time class="card-date" datetime="2026-10">Oct 2026</time>
+        </div>
+        <p class="card-description">An AI configuration consultant for MyShopView, a shop-management platform for custom cabinet and millwork shops. AL answers how-to and setup questions, reads screenshots, and turns a shop's full process walkthrough (bid to punch list) into a setup plan built for that shop. It runs in Claude Code with 4 custom skills, and as a hosted web app with shop sign-in, encrypted per-shop API keys and Stripe subscription billing.</p>
+        <p class="card-outcomes">A live, paid AI product deployed on Render. Shops sign in, subscribe through Stripe, and get answers grounded in MyShopView's own documentation and best-practice data. Every gap AL logs is reviewed and filed back into its knowledge base, so answers improve with every shop.</p>
+        <ul class="tags" aria-label="Tech stack">
+          <li class="tag">Python</li>
+          <li class="tag">FastAPI</li>
+          <li class="tag">Claude API</li>
+          <li class="tag">MCP</li>
+          <li class="tag">Prompt Caching</li>
+          <li class="tag">Stripe</li>
+          <li class="tag">Render</li>
+          <li class="tag">Fernet Encryption</li>
+          <li class="tag">Claude Skills</li>
+        </ul>
+      </div>
     </div>
-    <p class="card-description">A WAT-framework (Workflows, Agents, Tools) agent built for business outreach automation. Separates AI reasoning from deterministic execution — Claude orchestrates while Python scripts handle scraping, API calls, and data operations. Features email scraping (find local business leads from the web), outreach email drafting (reads a Google Sheet, creates Gmail drafts), ad-hoc email composing, and file organization.</p>
-    <p class="card-outcomes">End-to-end automated outreach pipeline — from finding leads to drafting personalized Gmail messages, all coordinated by Claude.</p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Google Sheets API</span>
-      <span class="tag">Gmail API</span>
-      <span class="tag">Web Scraping</span>
-      <span class="tag">Claude Code</span>
-      <span class="tag">WAT Architecture</span>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Claude n8n Workflow Builder</span>
-      <span class="card-date">Feb 2026</span>
-    </div>
-    <p class="card-description">A specialized Claude Code environment for designing and deploying automation workflows in n8n Cloud. Uses the n8n-mcp MCP server for node discovery, validation, and live workflow management. Ships with 7 auto-activating skills covering JavaScript/Python code nodes, expression syntax, workflow architecture patterns, validation, and node configuration.</p>
-    <p class="card-outcomes">A production-grade n8n workflow builder with built-in validation, error handling standards, and an AI layer that understands n8n's full node library and expression syntax.</p>
-    <div class="tags">
-      <span class="tag">n8n Cloud</span>
-      <span class="tag">n8n-mcp MCP Server</span>
-      <span class="tag">Claude Code</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Python</span>
-    </div>
-  </div>
+    <section class="how" aria-labelledby="how-title">
+      <h3 class="how-title" id="how-title">How AL works</h3>
+      <div class="flow">
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Multimodal Embedding Pipeline</span>
-      <span class="card-date">Mar 2026</span>
-    </div>
-    <p class="card-description">A CLI tool for ingesting and semantically searching multimodal content — text files, images, and video. Walks a directory, generates Gemini embeddings for all supported file types (including video chunking for clips over 128s), and upserts them to a Pinecone vector index. Supports querying by text or image, with optional RAG using an OpenRouter LLM for natural language answers.</p>
-    <p class="card-outcomes">A single CLI command to build a searchable semantic index over any folder of mixed media — text, images, and video — with RAG-powered Q&amp;A on top.</p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Gemini API</span>
-      <span class="tag">Pinecone</span>
-      <span class="tag">OpenRouter</span>
-      <span class="tag">OpenCV</span>
-      <span class="tag">FFmpeg</span>
-    </div>
-  </div>
+        <div class="stage">
+          <p class="stage-label">1 &middot; A shop asks</p>
+          <ul class="node-list">
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="node-text"><strong>A question</strong><span>How-to or setup, with screenshots</span></span>
+            </li>
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+              </span>
+              <span class="node-text"><strong>A walkthrough</strong><span>How the shop runs, from bid to punch list</span></span>
+            </li>
+          </ul>
+        </div>
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Claude Personal Assistant</span>
-      <span class="card-date">Mar 2026</span>
-    </div>
-    <p class="card-description">A personal automation hub built on Claude Code. Handles recurring personal tasks through a growing library of skills and Python tools. Current capabilities: automated cover letter generation (pulls jobs from Google Sheets, writes a tailored letter, exports to PDF), original design creation (canvas-design skill with a full font library), and skill authoring (skill-builder with a structured discovery interview).</p>
-    <p class="card-outcomes">A self-expanding personal assistant — each new skill permanently extends what Claude can do for Josh without re-explaining workflows.</p>
-    <div class="tags">
-      <span class="tag">Claude Code</span>
-      <span class="tag">Claude Skills</span>
-      <span class="tag">Python</span>
-      <span class="tag">Google Sheets API</span>
-      <span class="tag">ReportLab</span>
-    </div>
-  </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </div>
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Gmail &amp; Telegram Personal Agent</span>
-      <span class="card-date">Mar 2026</span>
-    </div>
-    <p class="card-description">A Trigger.dev automation project running two always-on pipelines. The email manager polls Gmail every minute via the History API, uses Claude to classify each new email into a custom label category, applies the label automatically, and sends a concise Telegram notification. The Telegram agent polls for incoming messages and lets Josh issue natural language commands — Claude uses tool calling to search Gmail, reply to threads, and create Google Calendar events.</p>
-    <p class="card-outcomes">A 24/7 personal AI agent that auto-sorts every incoming email, surfaces concise summaries on your phone, and lets you delegate email replies and calendar bookings with a single Telegram message.</p>
-    <div class="tags">
-      <span class="tag">TypeScript</span>
-      <span class="tag">Trigger.dev</span>
-      <span class="tag">Claude API</span>
-      <span class="tag">Gmail API</span>
-      <span class="tag">Google Calendar API</span>
-      <span class="tag">Telegram Bot API</span>
-    </div>
-  </div>
+        <div class="stage core">
+          <p class="stage-label"><img src="data:image/png;base64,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" alt="" width="30" height="30" />2 &middot; AL checks, in order</p>
+          <ol class="node-list">
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">1</span>
+              <span class="node-text"><strong>MyShopView's user guides</strong><span>What the software can do today</span></span>
+            </li>
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">2</span>
+              <span class="node-text"><strong>A best-practice reference shop, over MCP</strong><span>How a model shop actually sets it up</span></span>
+            </li>
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">3</span>
+              <span class="node-text"><strong>Its knowledge base</strong><span>FAQ for 18 modules, industry pain points, past shop patterns</span></span>
+            </li>
+          </ol>
+        </div>
 
-  <div class="card">
-    <div class="card-header">
-      <span class="card-title">Claude Website Builder</span>
-      <span class="card-date">Mar 2026</span>
-    </div>
-    <p class="card-description">An AI-powered website builder that produces native, ready-to-upload install packages for Shopify, WordPress/WooCommerce, BigCommerce, and Static HTML. Users build from scratch via a 7-round intake interview, or enhance an existing site from a URL or uploaded theme files. Features a Next.js UI with SSE progress streaming and 4 Claude skills. The generation pipeline runs: Brief → Design System → Content → Parallel Platform Rendering → ZIP packaging.</p>
-    <p class="card-outcomes">A single tool that takes a brand brief and outputs production-ready theme ZIPs for 4 major platforms simultaneously — installable directly from each platform's admin dashboard.</p>
-    <div class="tags">
-      <span class="tag">TypeScript</span>
-      <span class="tag">Next.js</span>
-      <span class="tag">Claude API</span>
-      <span class="tag">Playwright</span>
-      <span class="tag">Zod</span>
-      <span class="tag">Claude Skills</span>
-    </div>
-  </div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </div>
 
-  <div class="card">
+        <div class="stage">
+          <p class="stage-label">3 &middot; The shop gets</p>
+          <ul class="node-list">
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="node-text"><strong>An answer</strong><span>Plus what else is worth knowing</span></span>
+            </li>
+            <li class="node">
+              <span class="node-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+              </span>
+              <span class="node-text"><strong>A setup plan</strong><span>MyShopView configured for the way they run</span></span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="loop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+        <p><strong>It keeps learning.</strong> Questions AL can't fully answer are logged as gaps. Josh reviews each one and files the answer into AL's knowledge base, so AL gets it right the next time any shop asks.</p>
+      </div>
+    </section>
+  </article>
+
+  <article class="card">
     <div class="card-header">
-      <span class="card-title">Claude Website Asset Generator</span>
-      <span class="card-date">Mar 2026</span>
+      <h2 class="card-title">Local Business Contact Finder</h2>
+      <time class="card-date" datetime="2026-05">May 2026</time>
+    </div>
+    <p class="card-description">A command-line tool that finds local businesses in one trade (carpenters by default) in any area through Google Maps. It looks up each owner's name, email and phone through Hunter.io, putting owner and founder contacts first, and falls back to the phone number on Google Maps. It skips businesses it has already found and writes the results to a Google Sheet.</p>
+    <p class="card-outcomes">One command produces a contact list ready for outreach, for any trade, by changing a single setting.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">TypeScript</li>
+      <li class="tag">Google Maps Places API</li>
+      <li class="tag">Hunter.io API</li>
+      <li class="tag">Google Sheets API</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">FOO: Food Supply Chain Tracer</h2>
+      <time class="card-date" datetime="2026-04">Apr 2026</time>
+    </div>
+    <p class="card-description">A food traceability web app. Search a product to see its step-by-step journey from farm to shelf, with each step tagged confirmed, likely or possible so documented facts stay separate from informed guesses. Steps also cover processing notes and likely additives. Built mobile-first to install on an iPhone home screen, with a custom Claude skill that imports newly researched products and redeploys the app.</p>
+    <p class="card-outcomes">A deployed app that redeploys itself on every push, so new products go live with a single Claude command.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">Next.js 14</li>
+      <li class="tag">React</li>
+      <li class="tag">Tailwind CSS</li>
+      <li class="tag">Vercel</li>
+      <li class="tag">Claude Skills</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">FOO Product Generator</h2>
+      <time class="card-date" datetime="2026-04">Apr 2026</time>
+    </div>
+    <p class="card-description">The research pipeline behind FOO. Takes up to 50 UPC barcodes per run and looks up each product (Open Food Facts, with UPCItemDB as a fallback). It then runs 4 chained Perplexity queries covering manufacturer, sourcing, processing and distribution, and checks government databases (USDA FSIS, FDA facility registry, NOAA FishWatch, USDA Organic Integrity) to upgrade claims to confirmed. Claude then turns the research into a structured supply chain JSON with a confidence level on every step.</p>
+    <p class="card-outcomes">Turns a barcode into a sourced, confidence-graded supply chain profile, ready to publish in FOO.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">TypeScript</li>
+      <li class="tag">Node.js</li>
+      <li class="tag">Claude API</li>
+      <li class="tag">Perplexity Sonar Pro</li>
+      <li class="tag">Open Food Facts API</li>
+      <li class="tag">UPCItemDB</li>
+      <li class="tag">Claude Skills</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Claude Website Asset Generator</h2>
+      <time class="card-date" datetime="2026-03">Mar 2026</time>
     </div>
     <p class="card-description">An AI-powered visual asset generator for websites. Given a plain-language brief and optional reference URLs or image files, it generates heroes, product images, page images, social/display banners, and seamless video loops using the Kie AI API. Features style locking — the first approved image becomes the visual anchor for all subsequent generations in a session, ensuring consistency. Ships with 6 Claude skills and integrates with the Claude Website Builder's brief format.</p>
     <p class="card-outcomes">A single tool to go from brand brief to a full set of production-ready website visuals — heroes, product shots, banners, page images, and video loops — with visual consistency enforced across the entire session.</p>
-    <div class="tags">
-      <span class="tag">TypeScript</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">Kie AI API</span>
-      <span class="tag">Zod</span>
-      <span class="tag">Claude Skills</span>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">TypeScript</li>
+      <li class="tag">Node.js</li>
+      <li class="tag">Kie AI API</li>
+      <li class="tag">Zod</li>
+      <li class="tag">Claude Skills</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Claude Website Builder</h2>
+      <time class="card-date" datetime="2026-03">Mar 2026</time>
     </div>
-  </div>
+    <p class="card-description">An AI-powered website builder that produces native, ready-to-upload install packages for Shopify, WordPress/WooCommerce, BigCommerce, and Static HTML. Users build from scratch via a 7-round intake interview, or enhance an existing site from a URL or uploaded theme files. Features a Next.js UI with SSE progress streaming and 4 Claude skills. The generation pipeline runs: Brief → Design System → Content → Parallel Platform Rendering → ZIP packaging.</p>
+    <p class="card-outcomes">A single tool that takes a brand brief and outputs production-ready theme ZIPs for 4 major platforms simultaneously — installable directly from each platform's admin dashboard.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">TypeScript</li>
+      <li class="tag">Next.js</li>
+      <li class="tag">Claude API</li>
+      <li class="tag">Playwright</li>
+      <li class="tag">Zod</li>
+      <li class="tag">Claude Skills</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Gmail &amp; Telegram Personal Agent</h2>
+      <time class="card-date" datetime="2026-03">Mar 2026</time>
+    </div>
+    <p class="card-description">A Trigger.dev automation project running two always-on pipelines. The email manager polls Gmail every minute via the History API, uses Claude to classify each new email into a custom label category, applies the label automatically, and sends a concise Telegram notification. The Telegram agent polls for incoming messages and lets Josh issue natural language commands — Claude uses tool calling to search Gmail, reply to threads, and create Google Calendar events.</p>
+    <p class="card-outcomes">A 24/7 personal AI agent that auto-sorts every incoming email, surfaces concise summaries on your phone, and lets you delegate email replies and calendar bookings with a single Telegram message.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">TypeScript</li>
+      <li class="tag">Trigger.dev</li>
+      <li class="tag">Claude API</li>
+      <li class="tag">Gmail API</li>
+      <li class="tag">Google Calendar API</li>
+      <li class="tag">Telegram Bot API</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Claude Personal Assistant</h2>
+      <time class="card-date" datetime="2026-03">Mar 2026</time>
+    </div>
+    <p class="card-description">A personal automation hub built on Claude Code. Handles recurring personal tasks through a growing library of skills and Python tools. Current capabilities: automated cover letter generation (pulls jobs from Google Sheets, writes a tailored letter, exports to PDF), original design creation (canvas-design skill with a full font library), and skill authoring (skill-builder with a structured discovery interview).</p>
+    <p class="card-outcomes">A self-expanding personal assistant — each new skill permanently extends what Claude can do for Josh without re-explaining workflows.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">Claude Code</li>
+      <li class="tag">Claude Skills</li>
+      <li class="tag">Python</li>
+      <li class="tag">Google Sheets API</li>
+      <li class="tag">ReportLab</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Multimodal Embedding Pipeline</h2>
+      <time class="card-date" datetime="2026-03">Mar 2026</time>
+    </div>
+    <p class="card-description">A CLI tool for ingesting and semantically searching multimodal content — text files, images, and video. Walks a directory, generates Gemini embeddings for all supported file types (including video chunking for clips over 128s), and upserts them to a Pinecone vector index. Supports querying by text or image, with optional RAG using an OpenRouter LLM for natural language answers.</p>
+    <p class="card-outcomes">A single CLI command to build a searchable semantic index over any folder of mixed media — text, images, and video — with RAG-powered Q&amp;A on top.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">Python</li>
+      <li class="tag">Gemini API</li>
+      <li class="tag">Pinecone</li>
+      <li class="tag">OpenRouter</li>
+      <li class="tag">OpenCV</li>
+      <li class="tag">FFmpeg</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Claude n8n Workflow Builder</h2>
+      <time class="card-date" datetime="2026-02">Feb 2026</time>
+    </div>
+    <p class="card-description">A specialized Claude Code environment for designing and deploying automation workflows in n8n Cloud. Uses the n8n-mcp MCP server for node discovery, validation, and live workflow management. Ships with 7 auto-activating skills covering JavaScript/Python code nodes, expression syntax, workflow architecture patterns, validation, and node configuration.</p>
+    <p class="card-outcomes">A production-grade n8n workflow builder with built-in validation, error handling standards, and an AI layer that understands n8n's full node library and expression syntax.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">n8n Cloud</li>
+      <li class="tag">n8n-mcp MCP Server</li>
+      <li class="tag">Claude Code</li>
+      <li class="tag">JavaScript</li>
+      <li class="tag">Python</li>
+    </ul>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2 class="card-title">Claude AI From Josh</h2>
+      <time class="card-date" datetime="2026-02">Feb 2026</time>
+    </div>
+    <p class="card-description">A WAT-framework (Workflows, Agents, Tools) agent built for business outreach automation. Separates AI reasoning from deterministic execution — Claude orchestrates while Python scripts handle scraping, API calls, and data operations. Features email scraping (find local business leads from the web), outreach email drafting (reads a Google Sheet, creates Gmail drafts), ad-hoc email composing, and file organization.</p>
+    <p class="card-outcomes">End-to-end automated outreach pipeline — from finding leads to drafting personalized Gmail messages, all coordinated by Claude.</p>
+    <ul class="tags" aria-label="Tech stack">
+      <li class="tag">Python</li>
+      <li class="tag">Google Sheets API</li>
+      <li class="tag">Gmail API</li>
+      <li class="tag">Web Scraping</li>
+      <li class="tag">Claude Code</li>
+      <li class="tag">WAT Architecture</li>
+    </ul>
+  </article>
 
 </main>
 
-<footer>Built with <a href="https://claude.ai/code" style="color:#555;">Claude Code</a></footer>
+<footer>Built with <a href="https://claude.ai/code">Claude Code</a></footer>
 
 </body>
 </html>
